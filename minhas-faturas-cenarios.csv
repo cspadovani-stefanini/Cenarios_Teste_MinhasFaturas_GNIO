@@ -1,84 +1,30 @@
-﻿ID;Cenário;Dados;Passos;Resultado Esperado;Prioridade;Status;Comandos Maestro
-FAT-001;Abrir Minhas faturas pela Home;Usuário com faturas cadastradas;Na Home, tocar em Minhas faturas;Tela abre com o título Minhas faturas, o cabeçalho de vencimento e a lista de faturas;Alta;Não executado;"- runFlow: ../common/login.yaml
-- tapOn: ""Minhas faturas""
-- assertVisible: ""Minhas faturas""
-- assertVisible: ""Vencimento das suas faturas"""
-FAT-002;Exibir dia de vencimento no cabeçalho;Vencimento: dia 18;Abrir Minhas faturas e observar o cabeçalho;Exibir Vencimento das suas faturas: Dia 18;Alta;Não executado;"- assertVisible: ""Vencimento das suas faturas""
-- assertVisible: ""Dia ${DIA_VENCIMENTO}"""
-FAT-003;Exibir melhor data para compras no cabeçalho;Melhor data: dia 21;Abrir Minhas faturas e observar o cabeçalho;Exibir Melhor data para compras: Dia 21;Média;Não executado;"- assertVisible: ""Melhor data para compras""
-- assertVisible: ""Dia ${MELHOR_DATA}"""
-FAT-004;Exibir fatura aberta;"Fatura aberta; R$ 63,15; venc. 18/10/2026";Abrir Minhas faturas e localizar a fatura aberta;Card exibe status Fatura aberta, valor R$ 63,15 e Venc. 18/10/2026;1. Abrir Minhas faturas;Não executado;Sim
-FAT-005;Exibir fatura fechada;"Fatura fechada; R$ 62,80; venc. 18/09/2026";Abrir Minhas faturas e localizar a fatura fechada;Card exibe status Fatura fechada, valor R$ 62,80 e Venc. 18/09/2026;Card exibe status, valor e vencimento corretos;Não executado;smoke,faturas
-FAT-006;Exibir fatura vencida;"Fatura vencida; R$ 60,00; venc. 18/08/2026";Abrir Minhas faturas, rolar se necessário e localizar a fatura vencida;Card exibe status Fatura vencida, valor R$ 60,00 e Venc. 18/08/2026;Card exibe status, valor e vencimento corretos;Não executado;smoke,faturas
-FAT-007;Exibir fatura paga;Fatura com status Paga;Abrir Minhas faturas e localizar a fatura paga;Card exibe status Fatura paga, sem ação de pagamento (confirmar regra com o produto);Média;Não executado;"- assertVisible: ""Fatura paga"""
-FAT-008;Diferenciar status visualmente;Faturas aberta, fechada e vencida;Abrir Minhas faturas e comparar marcadores e textos dos cards;Cada status tem marcador e cor distintos (azul/cinza, amarelo, vermelho) e texto correspondente;Média;Não executado;"- takeScreenshot: faturas_status
-- assertScreenshot: faturas_status"
-FAT-009;Ordenação das faturas;Faturas de vários meses;Abrir Minhas faturas e conferir a sequência dos cards;Faturas listadas na ordem definida pela regra (ex.: mais recente primeiro);Média;Não executado;"- assertVisible:
-    text: "".*Fatura aberta.*""
-    below: ""Vencimento das suas faturas"""
-FAT-010;Abrir detalhes da fatura aberta;Fatura aberta;Tocar em Ver fatura no card da fatura aberta;Abrir o detalhe da fatura aberta correta (mês e valor);Alta;Não executado;"- tapOn:
-    text: ""Ver fatura""
-    rightOf: ""Fatura aberta""
-- assertVisible: ""${TITULO_DETALHE_ABERTA}"""
-FAT-011;Abrir detalhes da fatura fechada;Fatura fechada;Tocar em Ver fatura no card da fatura fechada;Abrir o detalhe da fatura fechada correta (mês e valor);Alta;Não executado;"- tapOn:
-    text: ""Ver fatura""
-    rightOf: ""Fatura fechada""
-- assertVisible: ""${TITULO_DETALHE_FECHADA}"""
-FAT-012;Abrir detalhes da fatura vencida;Fatura vencida;Rolar até a fatura vencida e tocar em Ver fatura;Abrir o detalhe da fatura vencida correta (mês e valor);Alta;Não executado;"- scrollUntilVisible:
-    element: ""Fatura vencida""
-- tapOn:
-    text: ""Ver fatura""
-    rightOf: ""Fatura vencida""
-- assertVisible: ""${TITULO_DETALHE_VENCIDA}"""
-FAT-013;Consistência entre lista e detalhe;"Fatura aberta; R$ 63,15";"Anotar valor e vencimento na lista; abrir o detalhe";Valor e vencimento do detalhe iguais aos exibidos na lista;Alta;Não executado;"- copyTextFrom: ""R$ .*""
-- tapOn: ""Ver fatura""
-- assertVisible: ${maestro.copiedText}"
-FAT-014;Voltar da listagem para a tela anterior;Usuário em Minhas faturas;Tocar na seta de voltar;Retornar à tela anterior sem perder a sessão;Média;Não executado;"- back
-- assertVisible: ""Minhas faturas""
-- assertNotVisible: ""Vencimento das suas faturas"""
-FAT-015;Voltar do detalhe para a listagem;Usuário no detalhe de uma fatura;Tocar na seta de voltar;Retornar à listagem mantendo a posição de rolagem;Média;Não executado;"- back
-- assertVisible: ""Vencimento das suas faturas"""
-FAT-016;Rolagem da lista;Usuário com mais faturas do que cabem na tela;Rolar a lista para baixo e para cima;Todas as faturas carregam sem cortes ou sobreposição;Média;Não executado;"- scrollUntilVisible:
-    element: ""Fatura vencida""
-    direction: DOWN
-- scroll"
-FAT-017;Atualizar lista por pull-to-refresh;Usuário em Minhas faturas;Puxar a lista para baixo;Lista recarrega e mantém dados corretos (se a tela suportar refresh);Baixa;Não executado;"- swipe:
-    direction: DOWN
-- assertVisible: ""Vencimento das suas faturas"""
-FAT-018;Estado de carregamento;Rede lenta ou API com atraso;Abrir Minhas faturas;Exibir indicador de carregamento e, em seguida, os dados, sem tela em branco;Média;Não executado;"- tapOn: ""Minhas faturas""
-- extendedWaitUntil:
-    visible: ""Vencimento das suas faturas""
-    timeout: 15000"
-FAT-019;Usuário sem faturas;Usuário sem faturas;Fazer login e abrir Minhas faturas;Exibir mensagem informativa de estado vazio, sem erro e sem dados de outro usuário;Média;Não executado;"- runFlow:
-    file: ../common/login.yaml
-    env:
-      USER: ${USER_SEM_FATURAS}
-- tapOn: ""Minhas faturas""
-- assertVisible: ""${MSG_ESTADO_VAZIO}""
-- assertNotVisible: ""Ver fatura"""
-FAT-020;Falha de conexão ao abrir;Dispositivo sem internet;Desativar a rede e abrir Minhas faturas;Exibir mensagem de falha e opção Tentar novamente;Alta;Não executado;"- setAirplaneMode: enabled
-- tapOn: ""Minhas faturas""
-- assertVisible: ""Tentar novamente""
-- setAirplaneMode: disabled"
-FAT-021;Recuperação após falha de conexão;Tela de falha exibida (FAT-020);Reativar a rede e tocar em Tentar novamente;Lista carregada normalmente;Alta;Não executado;"- setAirplaneMode: disabled
-- tapOn: ""Tentar novamente""
-- assertVisible: ""Vencimento das suas faturas"""
-FAT-022;Erro do servidor (5xx/timeout);API mockada retornando erro 500;Abrir Minhas faturas;Exibir mensagem amigável, sem stacktrace e sem fechar o app;Alta;Não executado;A definir (depende de mock server)
-FAT-023;Sessão expirada;Token expirado ou invalidado;Abrir Minhas faturas com a sessão expirada;Redirecionar ao login sem exibir dados de faturas;Alta;Não executado;A definir (depende de invalidar token)
-FAT-024;Isolamento de faturas entre usuários;Usuário A e usuário B com faturas distintas;"Logar com A e anotar valores; sair e logar com B; abrir Minhas faturas";Cada conta exibe somente as próprias faturas;Crítica;Não executado;"- runFlow:
-    file: ../common/login.yaml
-    env: { USER: ""${USER_B}"" }
-- tapOn: ""Minhas faturas""
-- assertNotVisible: ""R$ 63,15"""
-FAT-025;Consistência com o backend;Usuário com faturas conhecidas na API;Consultar a API e comparar com a tela;Status, valores e vencimentos idênticos aos registros do usuário;Crítica;Não executado;"- runScript: ../scripts/get_faturas.js
-- assertVisible: ${output.fatura1.valor}"
-FAT-026;Formatação de valores monetários;Faturas com valores decimais;Abrir a listagem e conferir os valores;Valores em R$ com vírgula decimal e duas casas (ex.: R$ 63,15);Média;Não executado;"- assertVisible: ""R\\$ \\d{1,3}(\\.\\d{3})*,\\d{2}"""
-FAT-027;Formatação de vencimentos;Faturas com datas válidas;Abrir a listagem e conferir os vencimentos;Datas no padrão DD/MM/AAAA (ex.: Venc. 18/10/2026);Média;Não executado;"- assertVisible: ""Venc\\. \\d{2}/\\d{2}/\\d{4}"""
-FAT-028;Rótulos de acessibilidade;Leitor de tela ativo;Navegar pelos cards com o leitor de tela;Cards e botões possuem rótulos descritivos (status, valor, vencimento);Baixa;Não executado;"- assertVisible:
-    id: ""fatura_card_.*"""
-FAT-029;Rotação e retorno do background;Usuário em Minhas faturas;"Rotacionar o aparelho; enviar o app ao background e retornar";Dados e posição preservados, sem travamentos;Baixa;Não executado;"- setOrientation: LANDSCAPE_LEFT
-- assertVisible: ""Vencimento das suas faturas""
-- setOrientation: PORTRAIT
-- launchApp:
-    stopApp: false
-- assertVisible: ""Vencimento das suas faturas"""
+﻿ID;Cenário;Dados;Passos;Resultado Esperado;Prioridade;Status
+FAT-001;Abrir Minhas faturas pela Home;Usuário com faturas cadastradas;Na Home, tocar em Minhas faturas;Tela abre com o título Minhas faturas, o cabeçalho de vencimento e a lista de faturas;Alta;Não executado
+FAT-002;Exibir dia de vencimento no cabeçalho;Vencimento: dia 18;Abrir Minhas faturas e observar o cabeçalho;Exibir Vencimento das suas faturas: Dia 18;Alta;Não executado
+FAT-003;Exibir melhor data para compras no cabeçalho;Melhor data: dia 21;Abrir Minhas faturas e observar o cabeçalho;Exibir Melhor data para compras: Dia 21;Média;Não executado
+FAT-004;Exibir fatura aberta;"Fatura aberta; R$ 63,15; venc. 18/10/2026";Abrir Minhas faturas e localizar a fatura aberta;Card exibe status Fatura aberta, valor R$ 63,15 e Venc. 18/10/2026;1. Abrir Minhas faturas;Não executado
+FAT-005;Exibir fatura fechada;"Fatura fechada; R$ 62,80; venc. 18/09/2026";Abrir Minhas faturas e localizar a fatura fechada;Card exibe status Fatura fechada, valor R$ 62,80 e Venc. 18/09/2026;Card exibe status, valor e vencimento corretos;Não executado
+FAT-006;Exibir fatura vencida;"Fatura vencida; R$ 60,00; venc. 18/08/2026";Abrir Minhas faturas, rolar se necessário e localizar a fatura vencida;Card exibe status Fatura vencida, valor R$ 60,00 e Venc. 18/08/2026;Card exibe status, valor e vencimento corretos;Não executado
+FAT-007;Exibir fatura paga;Fatura com status Paga;Abrir Minhas faturas e localizar a fatura paga;Card exibe status Fatura paga, sem ação de pagamento (confirmar regra com o produto);Média;Não executado
+FAT-008;Diferenciar status visualmente;Faturas aberta, fechada e vencida;Abrir Minhas faturas e comparar marcadores e textos dos cards;Cada status tem marcador e cor distintos (azul/cinza, amarelo, vermelho) e texto correspondente;Média;Não executado
+FAT-009;Ordenação das faturas;Faturas de vários meses;Abrir Minhas faturas e conferir a sequência dos cards;Faturas listadas na ordem definida pela regra (ex.: mais recente primeiro);Média;Não executado
+FAT-010;Abrir detalhes da fatura aberta;Fatura aberta;Tocar em Ver fatura no card da fatura aberta;Abrir o detalhe da fatura aberta correta (mês e valor);Alta;Não executado
+FAT-011;Abrir detalhes da fatura fechada;Fatura fechada;Tocar em Ver fatura no card da fatura fechada;Abrir o detalhe da fatura fechada correta (mês e valor);Alta;Não executado
+FAT-012;Abrir detalhes da fatura vencida;Fatura vencida;Rolar até a fatura vencida e tocar em Ver fatura;Abrir o detalhe da fatura vencida correta (mês e valor);Alta;Não executado
+FAT-013;Consistência entre lista e detalhe;"Fatura aberta; R$ 63,15";"Anotar valor e vencimento na lista; abrir o detalhe";Valor e vencimento do detalhe iguais aos exibidos na lista;Alta;Não executado
+FAT-014;Voltar da listagem para a tela anterior;Usuário em Minhas faturas;Tocar na seta de voltar;Retornar à tela anterior sem perder a sessão;Média;Não executado
+FAT-015;Voltar do detalhe para a listagem;Usuário no detalhe de uma fatura;Tocar na seta de voltar;Retornar à listagem mantendo a posição de rolagem;Média;Não executado
+FAT-016;Rolagem da lista;Usuário com mais faturas do que cabem na tela;Rolar a lista para baixo e para cima;Todas as faturas carregam sem cortes ou sobreposição;Média;Não executado
+FAT-017;Atualizar lista por pull-to-refresh;Usuário em Minhas faturas;Puxar a lista para baixo;Lista recarrega e mantém dados corretos (se a tela suportar refresh);Baixa;Não executado
+FAT-018;Estado de carregamento;Rede lenta ou API com atraso;Abrir Minhas faturas;Exibir indicador de carregamento e, em seguida, os dados, sem tela em branco;Média;Não executado
+FAT-019;Usuário sem faturas;Usuário sem faturas;Fazer login e abrir Minhas faturas;Exibir mensagem informativa de estado vazio, sem erro e sem dados de outro usuário;Média;Não executado
+FAT-020;Falha de conexão ao abrir;Dispositivo sem internet;Desativar a rede e abrir Minhas faturas;Exibir mensagem de falha e opção Tentar novamente;Alta;Não executado
+FAT-021;Recuperação após falha de conexão;Tela de falha exibida (FAT-020);Reativar a rede e tocar em Tentar novamente;Lista carregada normalmente;Alta;Não executado
+FAT-022;Erro do servidor (5xx/timeout);API mockada retornando erro 500;Abrir Minhas faturas;Exibir mensagem amigável, sem stacktrace e sem fechar o app;Alta;Não executado
+FAT-023;Sessão expirada;Token expirado ou invalidado;Abrir Minhas faturas com a sessão expirada;Redirecionar ao login sem exibir dados de faturas;Alta;Não executado
+FAT-024;Isolamento de faturas entre usuários;Usuário A e usuário B com faturas distintas;"Logar com A e anotar valores; sair e logar com B; abrir Minhas faturas";Cada conta exibe somente as próprias faturas;Crítica;Não executado
+FAT-025;Consistência com o backend;Usuário com faturas conhecidas na API;Consultar a API e comparar com a tela;Status, valores e vencimentos idênticos aos registros do usuário;Crítica;Não executado
+FAT-026;Formatação de valores monetários;Faturas com valores decimais;Abrir a listagem e conferir os valores;Valores em R$ com vírgula decimal e duas casas (ex.: R$ 63,15);Média;Não executado
+FAT-027;Formatação de vencimentos;Faturas com datas válidas;Abrir a listagem e conferir os vencimentos;Datas no padrão DD/MM/AAAA (ex.: Venc. 18/10/2026);Média;Não executado
+FAT-028;Rótulos de acessibilidade;Leitor de tela ativo;Navegar pelos cards com o leitor de tela;Cards e botões possuem rótulos descritivos (status, valor, vencimento);Baixa;Não executado
+FAT-029;Rotação e retorno do background;Usuário em Minhas faturas;"Rotacionar o aparelho; enviar o app ao background e retornar";Dados e posição preservados, sem travamentos;Baixa;Não executado
